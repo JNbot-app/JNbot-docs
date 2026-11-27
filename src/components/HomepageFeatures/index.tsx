@@ -11,23 +11,23 @@ type FeatureItem = {
 
 const FeatureList: FeatureItem[] = [
   {
-    title: 'First steps',
+    title: 'Quick start',
     icon: 'fa-solid fa-compass',
-    to: '/docs/getting-started/first-steps',
+    to: '/docs/getting-started/quick-start',
     description:
-      'Choose a server, add your first account, and find the main parts of the app.',
+      'Pick a server profile, add your first account, and run a script or recording.',
   },
   {
     title: 'Accounts',
     icon: 'fa-solid fa-users',
-    to: '/docs/getting-started/alts',
+    to: '/docs/getting-started/accounts',
     description:
       'Add Minecraft accounts, save server details, and group accounts with tags.',
   },
   {
     title: 'Record a task',
     icon: 'fa-solid fa-play',
-    to: '/docs/plugins/recordings',
+    to: '/docs/automation/recordings',
     description:
       'Capture actions in Minecraft and replay them later without writing code.',
   },

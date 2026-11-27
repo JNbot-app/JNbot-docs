@@ -6,7 +6,8 @@ const config: Config = {
   title: 'JNbot',
   tagline: 'Minecraft Bot Management Made Easy',
   favicon: 'icon.ico',
-  onBrokenLinks: "warn",
+  onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
 
   // Set the production url of your site here
   url: 'https://jnbot.netlify.app',
@@ -19,7 +20,7 @@ const config: Config = {
   organizationName: 'JNbot', // Usually your GitHub org/user name.
   projectName: 'JNbot', // Usually your repo name.
 
-  onBrokenMarkdownLinks: 'warn',
+  onBrokenMarkdownLinks: 'throw',
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -87,19 +88,19 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'userGuideSidebar',
           position: 'left',
-          label: 'User Guide',
+          label: 'Guide',
         },
         {
           type: 'docSidebar',
           sidebarId: 'pluginDevSidebar',
           position: 'left',
-          label: 'Plugin Development',
+          label: 'Plugins',
         },
         {
           type: 'docSidebar',
           sidebarId: 'referenceSidebar',
           position: 'left',
-          label: 'Core References',
+          label: 'Reference',
         },
         {
           to: 'https://jnbot.netlify.app/download',
@@ -117,81 +118,85 @@ const config: Config = {
     footer: {
       links: [
         {
-          title: 'User Guide',
+          title: 'Guide',
           items: [
             {
-              label: 'Getting Started',
+              label: 'What is JNbot',
               to: '/docs/intro',
             },
             {
-              label: 'First Steps',
-              to: '/docs/getting-started/first-steps',
+              label: 'Quick start',
+              to: '/docs/getting-started/quick-start',
             },
             {
-              label: 'Managing Accounts',
-              to: '/docs/getting-started/alts',
+              label: 'Accounts & alts',
+              to: '/docs/getting-started/accounts',
             },
             {
-              label: 'Server Profiles',
+              label: 'Server profiles',
               to: '/docs/profiles/overview',
             },
             {
-              label: 'Minecraft Servers',
-              to: '/docs/minecraft/overview',
+              label: 'JNbot Proxy',
+              to: '/docs/features/proxy',
             },
             {
-              label: 'AI Access (MCP)',
-              to: '/docs/mcp',
+              label: 'AI assistants (MCP)',
+              to: '/docs/features/ai-assistants',
             },
           ],
         },
         {
-          title: 'Plugin Development',
+          title: 'Plugins',
           items: [
             {
-              label: 'Plugin Overview',
+              label: 'Plugin overview',
               to: '/docs/plugins',
             },
             {
               label: 'Bot API',
-              to: '/docs/plugins/code-based/bot',
+              to: '/docs/plugins/bot-api',
             },
             {
               label: 'Script API',
-              to: '/docs/plugins/code-based/script',
+              to: '/docs/plugins/script-api',
             },
             {
-              label: 'Actions & Triggers',
-              to: '/docs/plugins/code-based/actions',
+              label: 'BotMachine',
+              to: '/docs/plugins/bot-machine',
             },
             {
-              label: 'Profile UI Plugins',
+              label: 'Script actions',
+              to: '/docs/plugins/actions',
+            },
+            {
+              label: 'Profile UI plugins',
               to: '/docs/plugins/profile-ui',
             },
           ],
         },
         {
-          title: 'Core References',
+          title: 'Reference',
           items: [
             {
-              label: 'JNbot Client Overview',
-              to: '/docs/jnbotclient/overview',
+              label: 'JNbot Client',
+              to: '/docs/reference/client/overview',
             },
             {
-              label: 'Client API Reference',
-              to: '/docs/jnbotclient/api',
+              label: 'Client API',
+              to: '/docs/reference/client/api',
             },
             {
-              label: 'JNbot Proxy Overview',
-              to: '/docs/jnbotproxy',
+              label: 'Proxy server API',
+              to: '/docs/reference/proxy/server',
             },
             {
-              label: 'Packet Interception',
-              to: '/docs/jnbotproxy/packetmanager',
+              label: 'Packet interception',
+              to: '/docs/reference/proxy/packets',
             },
             {
               label: 'Managed Server API',
-              to: '/docs/minecraft/server-api',
+              to: '/docs/reference/managed-server-api',
             },
           ],
         },

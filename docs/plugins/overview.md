@@ -1,122 +1,120 @@
 ---
 sidebar_position: 1
 slug: /plugins
-title: Plugin development overview
-description: Get started developing code plugins, actions, and custom profile interfaces in JNbot
+title: Plugin development
+description: Create JavaScript and TypeScript plugins, actions, and custom Profile UIs in JNbot
 ---
 
 # Plugin development
 
-Plugins extend JNbot with custom automation, game logic, triggers, and user interfaces. Whether you want to record a macro once or write advanced TypeScript bot machines, JNbot provides full scripting capabilities.
+Plugins let you automate bots, build reusable actions, hook into triggers, and customize the player details drawer using JavaScript or TypeScript.
 
-```mermaid
-flowchart TD
-    A[Plugin Types] --> B[Recording Plugins]
-    A --> C[Code Plugins]
-    A --> D[Script Actions]
-    A --> E[Profile UI Plugins]
-    
-    B -->|Zero code| B1[Record in-game actions & replay]
-    C -->|Full control| C1[Bot, BotMachine, Script API]
-    D -->|Reusable tasks| D1[Single-bot tasks & triggers]
-    E -->|Custom UI| E1[Custom player drawer panels]
-```
+## Plugin types
 
----
-
-## Types of plugins
-
-| Type | Language | Best for | Documentation |
+| Type | Runs where | Best for | Guide |
 | --- | --- | --- | --- |
-| **Code Plugin** | JavaScript / TypeScript | Multi-alt bot runners, state machines, timers, custom server logic | [Bot API](./code-based/bot.md) & [Script API](./code-based/script.md) |
-| **Script Action** | JavaScript / TypeScript | Reusable functions executed on an already connected bot or via triggers | [Actions](./code-based/actions.md) |
-| **Profile UI Plugin** | JavaScript / TypeScript | Custom player drawer cards, ranks, KPI statistics, and API integrations | [Profile UI](./profile-ui.md) |
-| **Recording** | Recorded Packets | Quick automations performed once and replayed directly | [Recordings](./recordings.md) |
+| **Code Plugin** | Own worker process | Multi-alt runners, `BotMachine` loops, timers, custom server logic | [Bot API](./bot-api.md), [Script API](./script-api.md), [BotMachine](./bot-machine.md) |
+| **Script Action** | Same process as caller | Reusable single-bot tasks, triggers, dashboard buttons, script chains | [Script actions](./actions.md) |
+| **Profile UI Plugin** | Sandboxed UI runner | Custom player drawer cards, badges, KPIs, external stats APIs | [Profile UI](./profile-ui.md) |
+| **Recording** | Recorded packet replay | No-code repeatable actions | [Record and replay](../automation/recordings.md) |
 
----
+## Create a plugin
 
-## Creating your first plugin
-
-1. Open **Plugins** in the JNbot desktop app.
-2. Select **Create**.
+1. Open **Botting → Plugins** and select **Create**.
 
    ![The New Plugin dialog with an example name and description, JavaScript selected, and Plugin selected as the type](/img/guides/plugin-create.png)
 
-3. Enter a name and description so you can recognize the plugin later.
-4. Choose **JavaScript** or **TypeScript**.
-5. Choose **Plugin** for a full script that manages its own bots. Choose **Action** for a short script that runs on a bot that is already online.
-6. Select **Create** to open the editor. For a recorded task, choose **Recording** from the language menu instead. See [Record and replay a task](./recordings.md).
+2. Enter a name and description.
+3. Choose **JavaScript** or **TypeScript**.
+4. Choose **Plugin** (manages its own bots) or **Action** (runs on an already connected bot or via the action runner).
+5. Select **Create** to open the editor.
 
----
+## Imports, JavaScript vs TypeScript, and allowed modules
 
-## Write a plugin with an AI assistant
-
-In the plugin editor, open **AI help** and select **Copy AI context**. Paste it
-into your assistant along with the task you want the plugin to perform. The
-context points to the [JNbot API reference](https://jnbot.netlify.app/llm-all.txt).
-
-Describe which alts or gamemodes to use and which values should be editable in
-plugin settings. Paste the generated code into the editor and review it before
-running it.
-
-To let an assistant save and update plugins directly in JNbot, connect it
-through [MCP](../mcp.md#create-and-update-plugins).
-
----
-
-## Quickstart: Bot script
-
-Here is a minimal plugin that joins an alt to a server gamemode and sends a chat message:
+Pull JNbot helpers from the `JNbot` package:
 
 ```js
-const { Bot } = require("JNbot");
+// JavaScript plugin
+const { Bot, BotMachine, ProxyServer, ProxyPlugin, script, chain } = require("JNbot")
+```
+
+```ts
+// TypeScript plugin
+import { Bot, BotMachine, ProxyServer, ProxyPlugin, script, chain } from "JNbot"
+```
+
+:::caution JavaScript vs TypeScript top-level await
+TypeScript plugins compile to CommonJS, so top-level `await` is not supported. Wrap awaiting code in an `async function main()` and call it. JavaScript plugins use `require()` and support top-level `await`.
+:::
+
+### Exports from `JNbot`
+
+| Export | Purpose |
+| --- | --- |
+| `Bot` | Connect a bot to a server and control it. See [Bot API](./bot-api.md). |
+| `BotMachine` | Priority-based task loop for driving a bot. See [BotMachine](./bot-machine.md). |
+| `script` | Host app API (alts, UI prompts, notifications, reminders, local AI). See [Script API](./script-api.md). |
+| `chain` | Active chain controller when running inside a chain, or `null` otherwise. See [Chain API](./chains-api.md). |
+| `ProxyServer`, `ProxyPlugin` | Programmatic proxy server and custom `/jnbot` commands. See [Proxy API](../reference/proxy/server.md). |
+| `ProxySession`, `ProxyParticipant`, `PluginManager`, `PacketPipeline`, `PacketContext` | Proxy classes for type checks and `instanceof`. |
+| `ANY_PACKET`, `PacketGroups` | Packet name helpers. See [Packet interception](../reference/proxy/packets.md). |
+| `DebugPlugin`, `RECORDINGS_PATH` | Packet debug recording helpers. |
+
+### Always-available globals and allowed modules
+
+`console` (routed to the plugin's console panel) and Node timer functions (`setTimeout`, `setInterval`, `setImmediate`, and their `clear*` counterparts) are always in scope.
+
+You can also `require()` or `import` from this allow-list:
+- `JNbot` (alias `jnbot`)
+- `axios`, `events`, `assert`, `vec3`, `mineflayer-pathfinder`
+- Prismarine packages: `prismarine-item`, `prismarine-entity`, `prismarine-block`, `prismarine-world`, `prismarine-chunk`, `prismarine-chat`, `prismarine-nbt` (alias `nbt`), `prismarine-windows`
+- `jnbotNbt` (JNbot's NBT parser)
+
+Importing any other module throws an error.
+
+:::note Deprecated globals
+`script`, `join`, `BotMachine`, `Statemachine`, and `BotStatemachine` still exist as globals for backwards compatibility. Import from `"JNbot"` in new code and use `Bot.join()` instead of `join()`.
+:::
+
+## Quickstart examples
+
+### Connect a single bot
+
+```js
+const { Bot } = require("JNbot")
 
 async function main() {
   const bot = await Bot.join(
     { username: "AltName" },
-    {
-      login: true,
-      gamemode: "skyblockdream",
-    }
-  );
-
-  await bot.chat("Hello from JNbot plugin!");
+    { login: true, gamemode: "skyblockdream" },
+  )
+  await bot.chat("Hello from JNbot!")
 }
 
-main();
+main()
 ```
 
----
+### Run across multiple alts
 
-## Quickstart: Multi-alt automation
-
-To automate actions across multiple accounts with built-in controls (pause, skip, restart) and progress tracking, use `script.forEachBot`:
+Use `script.forEachBot` for automatic alt filtering, pause/skip/previous controls, and progress tracking:
 
 ```js
-const { script } = require("JNbot");
+const { script } = require("JNbot")
 
 async function main() {
-  const alts = script.getAlts();
+  const alts = script.getAlts()
 
   for await (const bot of script.forEachBot(alts, script.settings)) {
-    console.log(`Running on ${bot.username}...`);
-    await bot.chat("/kit daily");
-    await bot.waitForTicks(20);
+    console.log(`Running on ${bot.username}`)
+    await bot.chat("/kit daily")
+    await bot.waitForTicks(20)
   }
 }
 
-main();
+main()
 ```
 
----
+## Write plugins with an AI assistant
 
-## Plugin development roadmap
-
-Explore the dedicated guides to learn more about each part of the plugin system:
-
-- **[Bot API](./code-based/bot.md)**: Connect, navigate gamemodes, interact with inventory windows, trade items, and pathfind.
-- **[Script API](./code-based/script.md)**: Host app integration, notifications, dialogs, progress bars, reminders, and `BotMachine`.
-- **[Local AI](./code-based/local-ai.md)**: Choose and run tools from text, extract structured data, create embeddings, and use custom models.
-- **[Script Actions](./code-based/actions.md)**: Write modular actions and hook into triggers or dashboard buttons.
-- **[Built-in action option IDs](./code-based/action-options.md)**: Add standard alt filters and run settings to an action's plugin options.
-- **[Profile UI Plugins](./profile-ui.md)**: Build rich player drawer panels with live stats and badges.
+- **Copy context into any chat:** In the plugin editor, open **AI help → Copy AI context** and paste it into your AI chat along with what you want the plugin to build. The context links to the [JNbot API reference](https://jnbot.netlify.app/llm-all.txt).
+- **Direct integration:** Connect an assistant via [MCP](../features/ai-assistants.md) so it can create, edit, run, and debug plugins directly inside JNbot.

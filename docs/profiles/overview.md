@@ -1,31 +1,63 @@
 ---
 sidebar_position: 1
+title: Server profiles
+description: How server profiles work and how to switch, edit, clone, and share them
 ---
 
 # Server profiles
 
-A server profile stores the connection details and settings JNbot uses for one Minecraft server. The active profile controls which server appears in the app and which alts, scripts, ranks, and gkits belong together.
+A server profile stores everything JNbot needs to work with one Minecraft server: its address, authentication mode, gamemodes, ranks, kits, and dashboard shortcuts.
 
-JNbot includes ready-made profiles for supported servers. You can use one as it is, or make a copy if you want to change its settings. You can also create a profile for a server that is not listed.
+JNbot comes with ready-made profiles for supported servers. You can use them directly, clone one to customize it, or create your own from scratch.
 
-## Use a ready-made profile
+## What a profile controls
 
-Open **Server profiles** and select the profile you want. Its row shows **ACTIVE** when JNbot is using it. Your dashboard and account list follow the active profile.
+When you switch the active profile, JNbot updates the workspace to match that server:
 
-## Make your own profile
+```mermaid
+flowchart LR
+    A[Switch active profile] --> B[Dashboard & shortcuts reload]
+    A --> C[Accounts & tags switch]
+    A --> D[Bots connect to profile IP]
+```
 
-Select **Create profile** to open the profile wizard. You need a name, server address, and at least one gamemode. The remaining steps are optional for basic use. You can leave ranks, gkits, dashboard shortcuts, and custom display settings for later.
+A profile contains:
 
-To change a ready-made profile, choose **Clone to edit** first. JNbot keeps the original and creates a separate copy for your changes.
+- **Identity:** Name, short name, internal ID, icon, and brand color.
+- **Connectivity:** Server address, port, cracked or premium authentication, and optional alternate addresses.
+- **Gamemodes:** Lobbies on the server and how bots navigate to each one.
+- **Ranks & Kits:** Optional rank prices, colors, and kit cooldowns used by account views and collector scripts.
+- **Scripts & Marketplace plugins:** Optional dashboard shortcuts and recommended plugins for the server.
+- **Profile UI & Bot extension:** Optional custom player details panel and per-bot startup extension.
+- **Default settings:** Optional starting values for Minecraft version, kick rules, and proxy settings.
 
-## What a profile contains
+## Switch the active profile
 
-- **Identity** includes the profile name, short name, icon, and brand color.
-- **Connectivity** includes the server address, port, and optional alternate addresses.
-- **Gamemodes** lists the server lobbies and how a bot joins each one.
-- **Ranks & GKits** stores rank prices and gkit cooldowns for account details and related tools.
-- **Scripts** chooses which scripts appear as dashboard shortcuts for this server.
-- **Profile UI** selects the optional player details panel.
-- **Bot extension** selects an optional plugin loaded for each bot on this server.
+Open **Settings → Server profiles** and click any server row. The active profile highlights with its brand color and shows an **ACTIVE** badge.
 
-See [the profile wizard](./wizard.md) for a plain-language explanation of each step, or [managing profiles](./managing.md) to switch, edit, import, or export a profile.
+## Edit or clone a profile
+
+Ready-made profiles are read-only so updates do not overwrite your changes.
+
+- **Customize a ready-made profile:** Select **Clone to edit** on its row. JNbot creates an editable copy under **Custom**.
+- **Edit a custom profile:** Select **Edit** on its row. The profile wizard opens with all sections unlocked so you can jump directly to any step and select **Save changes** on the review screen.
+- **Duplicate a custom profile:** Open the `⋯` menu and select **Duplicate**. JNbot creates a copy with `-copy` appended to its ID.
+
+## Delete a profile
+
+Open the `⋯` menu on a custom profile and select **Delete**. Removing a profile deletes only the profile definition. Saved alt passwords, tracked ranks, and local stats stay on your device.
+
+If you delete the active profile, JNbot automatically switches to the first remaining profile.
+
+## Export and import
+
+Profiles export as portable `.json` files:
+
+- **Export:** Open the `⋯` menu on a profile and select **Export**.
+- **Import:** Select **Import** at the top of the Server profiles page. If the imported ID already exists, JNbot appends a suffix like `-2` so nothing is overwritten.
+
+:::tip Safe to share
+Profile exports include only the server configuration. Alt lists, passwords, and personal stats are never included.
+:::
+
+Ready to build your own? Follow [Set up a server profile](./setup.md).

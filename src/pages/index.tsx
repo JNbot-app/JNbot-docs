@@ -43,11 +43,11 @@ function HomepageHeader() {
                 <span className={styles.guideNumber}>1</span>
                 <span>Choose a server profile</span>
               </Link>
-              <Link className={styles.guideStep} to="/docs/getting-started/alts">
+              <Link className={styles.guideStep} to="/docs/getting-started/accounts">
                 <span className={styles.guideNumber}>2</span>
                 <span>Add a Minecraft account</span>
               </Link>
-              <Link className={styles.guideStep} to="/docs/plugins/recordings">
+              <Link className={styles.guideStep} to="/docs/automation/recordings">
                 <span className={styles.guideNumber}>3</span>
                 <span>Record and replay a task</span>
               </Link>
@@ -64,7 +64,7 @@ export default function Home(): JSX.Element {
   return (
     <Layout
       title={`${siteConfig.title} Docs`}
-      description="JNbot documentation — manage Minecraft bots, write plugins, and use the proxy and client APIs.">
+      description="JNbot documentation for managing Minecraft bots, writing plugins, and using the proxy and client APIs.">
       <HomepageHeader />
       <main>
         <HomepageFeatures />
@@ -77,8 +77,8 @@ export default function Home(): JSX.Element {
                   Start with your first account.
                 </Heading>
                 <p className={styles.ctaText}>
-                  Follow the short guide to pick a server, add an account, and
-                  find your way around the app.
+                  Follow the quick start to pick a server, add an account, and
+                  run your first task.
                 </p>
                 <div className={styles.heroButtons}>
                   <Link
@@ -88,8 +88,8 @@ export default function Home(): JSX.Element {
                   </Link>
                   <Link
                     className="button button--secondary button--lg"
-                    to="/docs/getting-started/first-steps">
-                    Read first steps
+                    to="/docs/getting-started/quick-start">
+                    Read quick start
                   </Link>
                 </div>
               </div>
