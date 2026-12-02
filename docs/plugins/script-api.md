@@ -33,6 +33,27 @@ const off = script.onExit(() => {
 const delay = script.settings.delay ?? 1000
 ```
 
+## Plugin files
+
+`script.files` stores plain text files in a private folder for your plugin (`<app data>/plugin-data/<pluginId>/`). Use it for logs and data that are too large for the console. Plugins cannot read or write anywhere else. To view the files, open the plugin's **⋯** menu and choose **Open Data Folder**. Deleting the plugin also deletes its files.
+
+| Member | Description |
+| --- | --- |
+| `script.files.append(name, text)` | Adds text to the end of a file, creating it if needed. Appends are buffered and written in batches, so it is cheap to call on every event. |
+| `script.files.write(name, text)` | Replaces a file's content. |
+| `script.files.read(name)` | Resolves with the file's content, or `null` when it does not exist. |
+| `script.files.list()` | Resolves with `[{ name, size, modified }]` for this plugin's files. |
+| `script.files.delete(name)` | Deletes a file. |
+| `script.files.flush()` | Writes buffered appends now. Buffered appends are also written when the plugin stops. |
+
+File names are flat: letters, digits, `-`, `_` and `.`, without folders. A plugin can keep up to 20 files and 50 MB; going over throws an error.
+
+```js
+bot.on("message", (message) => {
+  script.files.append("chat.log", `${new Date().toISOString()} ${message.toString()}\n`)
+})
+```
+
 ## Validating plugin settings
 
 Call `script.optionError({ field, message })` when a required setting is missing or invalid. JNbot opens the settings panel and highlights that field.
@@ -104,7 +125,7 @@ script.requestAltUpdate({
 | --- | --- |
 | `script.startPlugin({ name, pluginId, quitOnExit? })` | Starts another user plugin by name and ID. |
 | `script.stopPlugin({ pluginId })` | Stops a running plugin. |
-| `script.startAction({ actionId, bot?, optionOverrides?, args })` | Runs a script action by ID and resolves with its return value. See [Script actions](./actions.md). |
+| `script.startAction({ actionId, bot?, preset?, optionOverrides?, args, patch? })` | Runs a script action by ID and resolves with its return value. `patch` changes the tasks of its `BotMachine`s. See [Script actions](./actions.md). |
 | `script.runAction(name, bot, ...args)` | Runs a script action by name and resolves with its return value. |
 | `script.getActiveScripts()` | Resolves with a map of all currently running scripts keyed by plugin ID. |
 

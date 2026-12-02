@@ -42,6 +42,7 @@ new BotMachine(
   ],
   {
     bot,
+    name: "Greeter",     // shown in the Activity view; lets patches target this machine
     delay: 500,          // ms between ticks (defaults to appSettings.delay_between_actions)
     stopWhenIdle: false,
     debug: true,         // logs task names to the console
@@ -132,7 +133,7 @@ Give every task a clear `name`, and call `machine.setStatus(text)` inside longer
 
 ### Patching tasks by name
 
-These methods locate a task by its `name` and throw if no matching task exists. They are primarily used when [patching another plugin's step in a chain](./chains-api.md#patching-a-step):
+These methods locate a task by its `name` and throw if no matching task exists. They are primarily used to change another plugin's machine without editing it: [in a chain step](./chains-api.md#patching-a-step) or [from a plugin that runs an action](./actions.md#changing-an-actions-tasks):
 
 - `.insertBefore(name, task)`
 - `.insertAfter(name, task)`
@@ -140,8 +141,27 @@ These methods locate a task by its `name` and throw if no matching task exists. 
 - `.removeTask(name)`
 - `.wrapTask(name, (ctx, run) => ...)` (call `run(ctx)` inside the wrapper to execute the original task)
 
+A patch is either a function or an object:
+
+- **A function** changes every machine the patched plugin creates itself.
+- **An object** changes only the machines named by its keys (set with the `name` option). This also reaches JNbot's own machines, such as the one `bot.transfer("trade", …)` starts, which is named `transfer:trade`.
+
+```js
+patch: {
+  "transfer:trade": (machine) => {
+    machine.wrapTask("Accepting trade", async (ctx, run) => {
+      ctx.bot.chat("Thanks!")
+      await run(ctx)
+    })
+  },
+}
+```
+
+Patches apply to machines created anywhere in the patched run, also after `await`s and timers, and only once per machine.
+
 ## Best practices
 
 - **Keep `when()` pure and fast.** Avoid side effects or heavy scans in `when()` because it runs on every tick.
 - **Name every task.** Clear task names make the Activity view immediately readable and allow script chains to patch steps reliably.
+- **Return early instead of throwing.** A task that throws stops the machine (without running `onFinish`) unless an `.onError(cb)` handler is registered. APIs that can fail return `null` or `false`, so return from the task and let the next tick pick it up again.
 - **Use `.finish()` instead of `.stop()` for shared bots.** When your machine runs on a bot passed in by a chain or action, `.finish()` hands control back cleanly without tearing down the bot.

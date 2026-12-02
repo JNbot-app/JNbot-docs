@@ -89,6 +89,7 @@ await bot.join("skyblockdream", {
 | `bot.mainVersion` | Major Minecraft version number (for example, `1.8.9` returns `8`). |
 | `bot.getWindowTitle(win?)` | Plain-text title of `win` (or `bot.currentWindow`), with NBT formatting parsed. |
 | `bot.cleanText(text)` | Strips `§` color codes and small caps, and lowercases the text. Useful for matching chat or scoreboard lines. |
+| `bot.waitForTicks(ticks)` | Resolves after the requested number of movement physics ticks, or after 500 ms per requested tick if fewer ticks arrive. |
 | `bot.onceWithTimeout(event, ticks)` | Like `bot.once(event, ...)`, but resolves anyway after `ticks` if the event never fires. |
 
 ```js
@@ -259,6 +260,8 @@ await bot.transfer("gift", "Zola", {
   ],
 })
 ```
+
+Each transfer runs a `BotMachine` named `transfer:<mode>` (for example `transfer:trade`), shown in the bot's Activity view. Its tasks can be changed by [patching by name](./bot-machine.md#patching-tasks-by-name).
 
 ### Custom transfer modes and server config
 

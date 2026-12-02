@@ -47,6 +47,27 @@ const result = await script.startAction({
 const value = await script.runAction("myAction", bot, "Hello everyone")
 ```
 
+### Changing an action's tasks
+
+Pass `patch` to change the tasks of the `BotMachine`s the action starts, without copying the action. It works the same as `chain.patch` in chains: find tasks by name with the [patch methods](./bot-machine.md#patching-tasks-by-name) `insertBefore`, `insertAfter`, `replaceTask`, `removeTask` or `wrapTask`. A task name that does not exist fails the action.
+
+```js
+await script.startAction({
+  actionId: "kit-collector",
+  bot,
+  args: [],
+  patch: (machine) => {
+    machine.removeTask("Depositing items")
+    machine.wrapTask("Claiming kits", async (ctx, run) => {
+      ctx.bot.chat("/home")
+      await run(ctx)
+    })
+  },
+})
+```
+
+The patch only applies to this run. Pass an object to target machines by name instead, for example the trade the action starts with `bot.transfer`: see [patching tasks by name](./bot-machine.md#patching-tasks-by-name).
+
 When an action is running inside a plugin, expand that plugin under **Active scripts** on the dashboard to see the active action.
 
 ## Built-in option IDs

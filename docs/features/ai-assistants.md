@@ -24,7 +24,7 @@ Open **Advanced → AI Assistant** and follow the flow for your app:
 
 Claude's free plan allows one custom connector.
 
-### ChatGPT (Business and Enterprise)
+### ChatGPT (free)
 
 1. Choose **ChatGPT**, copy your link, and select **Open plugins**.
 2. Click **+ → Add custom MCP server**, name it `JNbot`, paste the link, choose **OAuth**, accept the warning, and click **Create as a plugin**.
@@ -93,7 +93,7 @@ Assistants can also search the marketplace for existing plugins, bundles, profil
 With viewing access, an assistant can generate Minecraft structures (buildings, statues, pixel art, landscapes):
 > Build a dragon statue on a mossy rock.
 
-Generated builds open in **Minecraft → Builder**, where you can preview, tweak, and export `.litematic` or `.schem` files for Litematica or WorldEdit.
+Generated builds open in **Minecraft → Builder**, where you can preview, tweak, and export `.litematic` or `.schem` files for Litematica or WorldEdit. Every build is saved by name, so an assistant can reopen and change an earlier build later.
 
 ### Server notes and undo history
 
@@ -113,5 +113,5 @@ Local apps connected with an access key (not via the JNbot relay) can subscribe 
 
 ### Available MCP tools
 
-- **Read:** `get_jnbot_context` (start here, includes `recentProblems` and notes), `get_bot_state` (supports `waitFor`), `inspect_world`, `diagnose_run`, `get_profile`, `get_alts`, `get_plugin` (use `mode: "automations"` or `mode: "options"` with `pluginId: "chain:<id>"`), `read_recording` (summary, `detail: "timeline"`, `detail: "steps"`, `fromSec`/`toSec`), `get_marketplace`, `notes`, `get_jnbot_reference` (sections include `authoring` and `builder`), `get_operation`.
-- **Write:** `control_bot`, `run_bot_script`, `save_plugin` (supports `pluginId` + `edits` for targeted updates), `run_plugin`, `save_automation` (`kind`: `trigger`, `chain`, `cooldown`, `schedule`), `install_marketplace_item`, `save_profile` (supports `detect`, `copyFrom`, `dryRun`), `save_alts`, `save_app_settings`, `changes` (supports `revert`), `build_structure` (supports `export` for `.litematic` or `.schem`).
+- **Read:** `get_jnbot_context` (start here, includes `recentProblems` and notes), `get_bot_state` (supports `waitFor`), `inspect_world`, `diagnose_run`, `get_profile` (without `profileKey` it also returns read-only app-wide settings), `get_alts`, `get_plugin` (use `mode: "automations"` or `mode: "options"` with `pluginId: "chain:<id>"`), `read_recording` (summary, `detail: "timeline"`, `detail: "steps"`, `fromSec`/`toSec`), `get_marketplace`, `notes`, `get_jnbot_reference` (sections include `authoring`, `builder` and `profileUi`), `get_operation`.
+- **Write:** `control_bot`, `run_bot_script`, `save_plugin` (supports `pluginId` + `edits` for targeted updates, and `scriptType: "profileUi"` with `network` for [Profile UI extensions](../plugins/profile-ui.md)), `run_plugin`, `save_automation` (`kind`: `trigger`, `chain`, `cooldown`, `schedule`), `install_marketplace_item`, `save_profile` (supports `detect`, `copyFrom`, `dryRun`, and `profileUi` to attach a Profile UI plugin), `save_alts`, `save_app_settings`, `changes` (supports `revert`), `build_structure` (supports `export` for `.litematic` or `.schem`, and `mode: "list"` / `"open"` with `name` for saved builds).

@@ -73,7 +73,7 @@ After Gamemodes, JNbot shows optional sections. Select **Add** next to any secti
 - **Ranks & Kits:** Define ranks (with prices and colors) and kit cooldowns for kit-based gamemodes.
 - **Scripts:** Pin existing local plugins or published scripts as quick-launch shortcuts on the dashboard.
 - **Marketplace plugins:** List recommended marketplace plugins for users of this profile.
-- **Profile UI:** Attach a [Profile UI plugin](../plugins/profile-ui.md) to replace the default player details panel with server-specific stats.
+- **Profile UI:** Attach [Profile UI extensions](../plugins/profile-ui.md) to give the profile its own player page, dashboard sections and bot tabs, for example with stats from the server's API. Users can turn other UI extensions on for the profile as well.
 - **Bot action:** Run a custom startup action for every bot on this profile (useful for server-specific transfer configs or custom helpers).
 - **Default settings:** Set per-profile defaults for Minecraft version, kick behavior, or proxy settings.
 

@@ -88,7 +88,7 @@ manager.plugins                  // Map<name, ProxyPlugin>
 
 ## Programmatic debug recordings
 
-Use the built-in `debug` plugin to capture a session's traffic to `.json` + `.log` files (viewable under **Advanced → Proxy → Recordings**):
+Use the built-in `debug` plugin to capture a session's traffic to `.json` + `.log.gz` files (viewable under **Advanced → Proxy → Recordings**):
 
 ```js
 const { RECORDINGS_PATH } = require("JNbot")

@@ -62,7 +62,7 @@ if (!options.salvage) {
 
 ## Patching a step
 
-`chain.patch(step, (machine) => ...)` lets you adjust another plugin's [`BotMachine`](./bot-machine.md#patching-tasks-by-name) without modifying its source code. The patch runs right before the step's machine starts and is re-applied if the bot rejoins after a kick. If the patch throws (for example, because a task name does not exist), the step fails instead of running unpatched.
+`chain.patch(step, (machine) => ...)` lets you adjust another plugin's [`BotMachine`](./bot-machine.md#patching-tasks-by-name) without modifying its source code. The patch runs right before each machine of the step starts, and the machine keeps the patched tasks when the bot rejoins after a kick. Pass an object instead of a function to [target machines by name](./bot-machine.md#patching-tasks-by-name), such as the step's item transfers. If the patch throws (for example, because a task name does not exist), the step fails instead of running unpatched.
 
 This example tells Kit Collector to keep its kits and automatically runs Auto Salvage whenever Kit Collector's inventory gets low on space, then lets Kit Collector continue:
 

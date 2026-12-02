@@ -15,7 +15,7 @@ Plugins let you automate bots, build reusable actions, hook into triggers, and c
 | --- | --- | --- | --- |
 | **Code Plugin** | Own worker process | Multi-alt runners, `BotMachine` loops, timers, custom server logic | [Bot API](./bot-api.md), [Script API](./script-api.md), [BotMachine](./bot-machine.md) |
 | **Script Action** | Same process as caller | Reusable single-bot tasks, triggers, dashboard buttons, script chains | [Script actions](./actions.md) |
-| **Profile UI Plugin** | Sandboxed UI runner | Custom player drawer cards, badges, KPIs, external stats APIs | [Profile UI](./profile-ui.md) |
+| **Profile UI extension** | Sandboxed JSX views | A profile's own player page, dashboard and bot tab, with live data and web APIs | [Profile UI](./profile-ui.md) |
 | **Recording** | Recorded packet replay | No-code repeatable actions | [Record and replay](../automation/recordings.md) |
 
 ## Create a plugin
